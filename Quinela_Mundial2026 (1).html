@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiniela Mundial 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&family=Exo+2:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060810; --bg2: #0d1117; --bg3: #131824;
+  --gold: #f5c518; --gold2: #e6a817; --cyan: #00e5ff;
+  --green: #00ff88; --red: #ff3d5a; --purple: #a855f7;
+  --white: #eef2ff; --muted: rgba(238,242,255,0.35);
+  --border: rgba(238,242,255,0.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Exo 2',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 40% at 10% 0%,rgba(0,229,255,0.07) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 90% 100%,rgba(168,85,247,0.08) 0%,transparent 60%),radial-gradient(ellipse 40% 30% at 50% 50%,rgba(245,197,24,0.03) 0%,transparent 70%);pointer-events:none;z-index:0;}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,229,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+header{text-align:center;padding:50px 20px 36px;position:relative;z-index:1;}
+.header-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,197,24,0.1);border:1px solid rgba(245,197,24,0.3);border-radius:20px;padding:5px 16px;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:20px;}
+header h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,12vw,110px);letter-spacing:6px;line-height:.85;background:linear-gradient(160deg,#fff 0%,var(--gold) 40%,var(--gold2) 70%,#fff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+header h1 span{display:block;font-size:clamp(20px,5vw,42px);letter-spacing:12px;background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.header-sub{font-family:'Rajdhani',sans-serif;font-size:13px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-top:12px;}
+.mode-tabs{display:flex;justify-content:center;gap:6px;margin:0 auto 32px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:5px;width:fit-content;}
+.mode-tab{padding:10px 24px;border:none;border-radius:8px;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;background:none;color:var(--muted);}
+.mode-tab.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#060810;}
+.mode-tab:hover:not(.active){color:var(--white);}
+.section{background:rgba(255,255,255,0.025);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;color:var(--gold);margin-bottom:4px;}
+.sec-desc{font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:18px;}
+#p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:12px;}
+.p-slot{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:9px 12px;transition:border-color .2s;}
+.p-slot:focus-within{border-color:var(--cyan);}
+.p-num{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--gold);min-width:24px;}
+.p-slot input{background:none;border:none;outline:none;color:var(--white);width:100%;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;}
+.p-slot input::placeholder{color:rgba(238,242,255,0.2);font-weight:400;}
+.btn-remove{background:none;border:none;color:rgba(255,61,90,0.4);font-size:16px;cursor:pointer;padding:0 2px;line-height:1;transition:color .2s;flex-shrink:0;}
+.btn-remove:hover{color:var(--red);}
+.p-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.btn-add-p{background:none;border:1px dashed rgba(0,229,255,0.25);color:rgba(0,229,255,0.5);border-radius:10px;padding:9px 16px;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all .2s;}
+.btn-add-p:hover{border-color:var(--cyan);color:var(--cyan);}
+.btn-add-p:disabled{opacity:.25;cursor:not-allowed;}
+.p-count-info{font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:1px;color:var(--muted);}
+.grupos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;max-height:280px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(245,197,24,0.3) transparent;}
+.grupo-item{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-family:'Rajdhani',sans-serif;font-size:13px;}
+.grupo-tag{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--cyan);opacity:.6;min-width:20px;}
+.grupo-flag{font-size:16px;}
+.grupo-name{color:var(--white);font-weight:600;}
+.btn-main{display:block;width:100%;padding:18px;background:linear-gradient(135deg,var(--gold2),var(--gold));border:none;border-radius:12px;font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:5px;color:#060810;cursor:pointer;transition:all .25s;margin:20px 0;position:relative;overflow:hidden;}
+.btn-main::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);transform:translateX(-100%);transition:transform .5s;}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(245,197,24,.35);}
+.btn-main:hover::after{transform:translateX(100%);}
+.round-banner{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 24px;border-radius:10px;margin-bottom:16px;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;text-align:center;}
+.round-banner.normal{background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);color:var(--cyan);}
+.round-banner.final{background:rgba(245,197,24,0.1);border:1px solid rgba(245,197,24,0.35);color:var(--gold);}
+.round-banner.done{background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.3);color:var(--green);}
+/* Barra de progreso */
+.progress-wrap{margin-bottom:20px;background:rgba(255,255,255,0.05);border-radius:99px;height:6px;overflow:hidden;}
+.progress-bar{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--purple));width:0%;transition:width .35s ease;}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:24px;}
+.player-card{border-radius:14px;border:1.5px solid;padding:16px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+.player-card:hover{transform:translateY(-3px);}
+.player-card::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,0.04) 0%,transparent 60%);pointer-events:none;}
+.card-c0{border-color:rgba(0,229,255,0.4);background:rgba(0,229,255,0.04);box-shadow:0 0 20px rgba(0,229,255,0.08);}
+.card-c1{border-color:rgba(245,197,24,0.4);background:rgba(245,197,24,0.04);box-shadow:0 0 20px rgba(245,197,24,0.08);}
+.card-c2{border-color:rgba(0,255,136,0.4);background:rgba(0,255,136,0.04);box-shadow:0 0 20px rgba(0,255,136,0.08);}
+.card-c3{border-color:rgba(168,85,247,0.4);background:rgba(168,85,247,0.04);box-shadow:0 0 20px rgba(168,85,247,0.08);}
+.card-c4{border-color:rgba(255,61,90,0.4);background:rgba(255,61,90,0.04);box-shadow:0 0 20px rgba(255,61,90,0.08);}
+.card-c5{border-color:rgba(255,165,0,0.4);background:rgba(255,165,0,0.04);box-shadow:0 0 20px rgba(255,165,0,0.08);}
+.card-c6{border-color:rgba(20,210,160,0.4);background:rgba(20,210,160,0.04);box-shadow:0 0 20px rgba(20,210,160,0.08);}
+.card-c7{border-color:rgba(255,182,193,0.4);background:rgba(255,182,193,0.04);box-shadow:0 0 20px rgba(255,182,193,0.08);}
+.card-accent-c0{color:#00e5ff;}.card-accent-c1{color:#f5c518;}.card-accent-c2{color:#00ff88;}.card-accent-c3{color:#a855f7;}
+.card-accent-c4{color:#ff3d5a;}.card-accent-c5{color:#ffa500;}.card-accent-c6{color:#14d2a0;}.card-accent-c7{color:#ffb6c1;}
+.card-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.07);}
+.card-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:rgba(255,255,255,0.06);}
+.card-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;}
+.card-sub{font-size:10px;letter-spacing:2px;color:var(--muted);font-family:'Rajdhani',sans-serif;font-weight:700;text-transform:uppercase;}
+.card-teams{list-style:none;min-height:120px;}
+.team-slot{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:600;}
+.team-slot:last-child{border-bottom:none;}
+.slot-n{font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--muted);min-width:16px;}
+.slot-flag{font-size:17px;}
+.slot-name{color:var(--white);}
+.slot-empty{color:rgba(238,242,255,0.15);font-style:italic;font-size:12px;}
+.slot-final{background:rgba(245,197,24,0.08);border:1px solid rgba(245,197,24,0.25);border-radius:6px;padding:4px 8px;margin-top:6px;}
+.slot-final .slot-name{color:var(--gold);}
+.slot-badge{margin-left:auto;font-size:9px;font-weight:700;letter-spacing:1px;background:rgba(245,197,24,0.15);color:var(--gold);border-radius:4px;padding:2px 5px;}
+.ctrl-bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:12px;padding:14px 20px;}
+.btn-ctrl{padding:11px 26px;border:none;border-radius:9px;font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:3px;cursor:pointer;transition:all .2s;}
+.btn-sortear{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#060810;}
+.btn-sortear:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,197,24,.3);}
+.btn-reveal{background:linear-gradient(135deg,#1a2a3a,#1e3040);border:1px solid rgba(0,229,255,0.3);color:var(--cyan);}
+.btn-reveal:hover{border-color:var(--cyan);box-shadow:0 4px 16px rgba(0,229,255,.15);}
+.btn-all{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--muted);}
+.btn-all:hover{color:var(--white);border-color:rgba(255,255,255,0.25);}
+.btn-ctrl:disabled{opacity:.35;cursor:not-allowed;transform:none!important;box-shadow:none!important;}
+.round-info{font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:2px;color:var(--muted);text-align:center;margin-left:auto;}
+@keyframes revealTeam{0%{transform:scale(0) rotate(-10deg);opacity:0}60%{transform:scale(1.15) rotate(2deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+.revealing{animation:revealTeam .45s cubic-bezier(.34,1.56,.64,1) forwards;}
+#final-done{display:none;text-align:center;padding:40px 20px;}
+.done-crown{font-size:70px;display:block;animation:float 2.5s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+#final-done h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(14px,3vw,20px);letter-spacing:6px;color:var(--muted);margin-bottom:12px;}
+.done-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,10vw,80px);letter-spacing:4px;line-height:1;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.done-sub{font-family:'Rajdhani',sans-serif;font-size:16px;letter-spacing:3px;color:var(--cyan);margin-top:8px;}
+/* Botones finales */
+.done-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px;}
+.btn-whatsapp{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;background:linear-gradient(135deg,#25d366,#128c7e);border:none;border-radius:14px;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:#fff;cursor:pointer;transition:all .25s;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.3);}
+.btn-whatsapp:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,211,102,0.5);}
+.btn-reset{display:inline-flex;align-items:center;gap:8px;padding:15px 30px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,61,90,0.3);border-radius:14px;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:rgba(255,61,90,.6);cursor:pointer;transition:all .2s;}
+.btn-reset:hover{border-color:var(--red);color:var(--red);}
+.cf{position:fixed;width:9px;height:9px;top:-10px;opacity:0;animation:cffall linear forwards;z-index:999;pointer-events:none;}
+@keyframes cffall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(110vh) rotate(720deg)}}
+.top8-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.top8-chip{display:flex;align-items:center;gap:5px;background:rgba(245,197,24,0.07);border:1px solid rgba(245,197,24,0.2);border-radius:6px;padding:4px 10px;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;color:var(--gold);}
+.top8-chip .r{font-size:10px;opacity:.5;}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:rgba(245,197,24,.2);border-radius:2px}
+@media(max-width:600px){
+  .cards-grid{grid-template-columns:1fr;}
+  #p-grid{grid-template-columns:repeat(2,1fr);}
+  .ctrl-bar{flex-direction:column;}
+  .btn-ctrl{width:100%;text-align:center;}
+  .done-btns{flex-direction:column;align-items:center;}
+  .btn-whatsapp,.btn-reset{width:100%;justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- SOCIAL HEADER -->
+<div style="text-align:center;padding:18px 20px 0;position:relative;z-index:1;">
+  <div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:40px;padding:8px 16px;">
+    <span style="font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:2px;color:rgba(238,242,255,0.3);text-transform:lowercase;">made by</span>
+    <span style="font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:3px;color:rgba(238,242,255,0.6);">Alek Amaral</span>
+    <span style="color:rgba(238,242,255,0.15);font-size:10px;">|</span>
+    <a href="https://www.tiktok.com/@alekamaral" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;color:rgba(238,242,255,0.45);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#00e5ff'" onmouseout="this.style.color='rgba(238,242,255,0.45)'">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.19 8.19 0 004.79 1.53V6.78a4.85 4.85 0 01-1.02-.09z"/></svg>
+      TikTok
+    </a>
+    <a href="https://www.instagram.com/alek_amaral/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;color:rgba(238,242,255,0.45);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#f5c518'" onmouseout="this.style.color='rgba(238,242,255,0.45)'">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Instagram
+    </a>
+  </div>
+</div>
+
+<div class="wrap">
+<header>
+  <div class="header-badge">&#9917; USA · México · Canadá 2026</div>
+  <h1>MUNDIAL<span>QUINIELA</span></h1>
+  <p class="header-sub" id="header-sub">48 equipos · 8 jugadores · reparto automático</p>
+</header>
+
+<div class="mode-tabs">
+  <button class="mode-tab active" onclick="showTab('setup')">&#9881;&#65039; Configurar</button>
+  <button class="mode-tab" onclick="showTab('sorteo')" id="tab-sorteo">&#9917; Sorteo</button>
+</div>
+
+<div id="tab-setup">
+  <div class="section">
+    <div class="sec-title">&#128101; Participantes</div>
+    <p class="sec-desc">Mínimo 2, máximo 8 — los equipos se reparten entre todos</p>
+    <div id="p-grid"></div>
+    <div class="p-controls">
+      <button class="btn-add-p" id="btn-add-p" onclick="addParticipant()">+ Agregar jugador</button>
+      <span class="p-count-info" id="p-count-info"></span>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sec-title">&#127757; Los 48 Equipos del Mundial 2026</div>
+    <p class="sec-desc">12 grupos de 4 — se repartirán aleatoriamente</p>
+    <div class="grupos-grid" id="grupos-grid"></div>
+  </div>
+  <div class="section" style="background:rgba(245,197,24,0.04);border-color:rgba(245,197,24,0.2);">
+    <div class="sec-title" style="font-size:20px;">&#11088; Ronda Final — Top 8 FIFA</div>
+    <p class="sec-desc">En la última ronda cada jugador recibe UNO de los mejores equipos del mundo según FIFA 2025</p>
+    <div class="top8-list" id="top8-list"></div>
+  </div>
+  <button class="btn-main" onclick="goSorteo()">&#9917; IR AL SORTEO &#9917;</button>
+</div>
+
+<div id="tab-sorteo-content" style="display:none;">
+  <div id="sorteo-screen">
+    <div class="round-banner normal" id="round-banner">&#127922; <span id='banner-text'>RONDAS ALEATORIAS</span></div>
+    <div class="ctrl-bar">
+      <button class="btn-ctrl btn-sortear" id="btn-sortear" onclick="sortearEquipos()">&#9917; SORTEAR EQUIPOS</button>
+      <button class="btn-ctrl btn-reveal" id="btn-reveal" onclick="revelarSiguiente()" disabled>&#9654; REVELAR SIGUIENTE</button>
+      <button class="btn-ctrl btn-all" id="btn-all" onclick="revelarTodos()" disabled>&#10167; REVELAR TODOS</button>
+      <div class="round-info" id="round-info">Presiona SORTEAR para comenzar</div>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="cards-grid" id="cards-grid"></div>
+  </div>
+  <div id="final-done">
+    <span class="done-crown">&#127942;</span>
+    <h2>¡SORTEO COMPLETADO!</h2>
+    <div class="done-title">MUNDIAL 2026</div>
+    <div class="done-sub">Todos los equipos han sido asignados</div>
+    <div class="done-btns">
+      <a id="btn-whatsapp" href="#" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        COMPARTIR POR WHATSAPP
+      </a>
+      <button class="btn-reset" onclick="confirmReset()">&#8635; NUEVO SORTEO</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SOCIAL FOOTER -->
+<div style="text-align:center;padding:36px 20px 28px;position:relative;z-index:1;margin-top:8px;">
+  <div style="width:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(238,242,255,0.12),transparent);margin:0 auto 20px;"></div>
+  <div style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:40px;padding:10px 22px;">
+    <span style="font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:2px;color:rgba(238,242,255,0.3);text-transform:lowercase;">sígueme en</span>
+    <a href="https://www.tiktok.com/@alekamaral" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;color:rgba(238,242,255,0.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#00e5ff'" onmouseout="this.style.color='rgba(238,242,255,0.5)'">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.19 8.19 0 004.79 1.53V6.78a4.85 4.85 0 01-1.02-.09z"/></svg>
+      @alekamaral
+    </a>
+    <span style="color:rgba(238,242,255,0.12);font-size:10px;">|</span>
+    <a href="https://www.instagram.com/alek_amaral/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;color:rgba(238,242,255,0.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#f5c518'" onmouseout="this.style.color='rgba(238,242,255,0.5)'">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @alek_amaral
+    </a>
+  </div>
+</div>
+
+<script>
+const GRUPOS = [
+  {g:'A',teams:[{n:'México',f:'🇲🇽'},{n:'Sudáfrica',f:'🇿🇦'},{n:'Corea',f:'🇰🇷'},{n:'Chequia',f:'🇨🇿'}]},
+  {g:'B',teams:[{n:'Canadá',f:'🇨🇦'},{n:'Bosnia',f:'🇧🇦'},{n:'Qatar',f:'🇶🇦'},{n:'Suiza',f:'🇨🇭'}]},
+  {g:'C',teams:[{n:'Brasil',f:'🇧🇷'},{n:'Marruecos',f:'🇲🇦'},{n:'Haití',f:'🇭🇹'},{n:'Escocia',f:'🇬🇧'}]},
+  {g:'D',teams:[{n:'EE.UU.',f:'🇺🇸'},{n:'Paraguay',f:'🇵🇾'},{n:'Australia',f:'🇦🇺'},{n:'Turquía',f:'🇹🇷'}]},
+  {g:'E',teams:[{n:'Alemania',f:'🇩🇪'},{n:'Curaçao',f:'🇨🇼'},{n:'Costa de Marfil',f:'🇨🇮'},{n:'Ecuador',f:'🇪🇨'}]},
+  {g:'F',teams:[{n:'Países Bajos',f:'🇳🇱'},{n:'Japón',f:'🇯🇵'},{n:'Suecia',f:'🇸🇪'},{n:'Túnez',f:'🇹🇳'}]},
+  {g:'G',teams:[{n:'Bélgica',f:'🇧🇪'},{n:'Egipto',f:'🇪🇬'},{n:'Irán',f:'🇮🇷'},{n:'Nueva Zelanda',f:'🇳🇿'}]},
+  {g:'H',teams:[{n:'España',f:'🇪🇸'},{n:'Cabo Verde',f:'🇨🇻'},{n:'Arabia Saudita',f:'🇸🇦'},{n:'Uruguay',f:'🇺🇾'}]},
+  {g:'I',teams:[{n:'Francia',f:'🇫🇷'},{n:'Senegal',f:'🇸🇳'},{n:'Irak',f:'🇮🇶'},{n:'Noruega',f:'🇳🇴'}]},
+  {g:'J',teams:[{n:'Argentina',f:'🇦🇷'},{n:'Argelia',f:'🇩🇿'},{n:'Austria',f:'🇦🇹'},{n:'Jordania',f:'🇯🇴'}]},
+  {g:'K',teams:[{n:'Portugal',f:'🇵🇹'},{n:'RD Congo',f:'🇨🇩'},{n:'Uzbekistán',f:'🇺🇿'},{n:'Colombia',f:'🇨🇴'}]},
+  {g:'L',teams:[{n:'Inglaterra',f:'🇬🇧'},{n:'Croacia',f:'🇭🇷'},{n:'Ghana',f:'🇬🇭'},{n:'Panamá',f:'🇵🇦'}]},
+];
+const TOP8=[
+  {n:'Brasil',f:'🇧🇷',r:1},{n:'Argentina',f:'🇦🇷',r:2},
+  {n:'Francia',f:'🇫🇷',r:3},{n:'España',f:'🇪🇸',r:4},
+  {n:'Alemania',f:'🇩🇪',r:5},{n:'Portugal',f:'🇵🇹',r:6},
+  {n:'Inglaterra',f:'🇬🇧',r:7},{n:'Países Bajos',f:'🇳🇱',r:8},
+];
+const ICONS=['⚡','⭐','🔥','💪','🎯','🏹','⚔️','🛡️'];
+
+let participants=['Jugador 1','Jugador 2','Jugador 3','Jugador 4','Jugador 5','Jugador 6','Jugador 7','Jugador 8'];
+let assignments=[],revealQueue=[],revealIndex=0,sorted=false,phase='normal',finishCalled=false;
+
+function init(){renderParticipants();renderGrupos();renderTop8();}
+
+function renderParticipants(){
+  const g=document.getElementById('p-grid');g.innerHTML='';
+  participants.forEach((n,i)=>{
+    const d=document.createElement('div');d.className='p-slot';
+    d.innerHTML=`<span class="p-num">${i+1}</span><input type="text" placeholder="Jugador ${i+1}" value="${n}" oninput="participants[${i}]=this.value;updateParticipantMeta()"><button class="btn-remove" onclick="removeParticipant(${i})" title="Quitar">✕</button>`;
+    g.appendChild(d);
+  });
+  updateParticipantMeta();
+}
+
+function addParticipant(){
+  if(participants.length>=8)return;
+  participants.push(`Jugador ${participants.length+1}`);
+  renderParticipants();
+  const inputs=document.querySelectorAll('.p-slot input');
+  inputs[inputs.length-1].focus();inputs[inputs.length-1].select();
+}
+
+function removeParticipant(i){
+  if(participants.length<=2)return;
+  participants.splice(i,1);renderParticipants();
+}
+
+// FIX: texto descriptivo corregido con el algoritmo real
+function updateParticipantMeta(){
+  const N=participants.length;
+  const rBase=Math.floor(40/N),rExtras=40%N;
+  const tBase=Math.floor(8/N),tExtras=8%N;
+  const maxT=(rBase+(rExtras>0?1:0))+(tBase+(tExtras>0?1:0));
+  const minT=rBase+tBase;
+  let desc=`${N} jugador${N>1?'es':''} · 48 equipos`;
+  if(maxT===minT) desc+=` · ${minT} equipos c/u`;
+  else desc+=` · entre ${minT} y ${maxT} equipos por jugador`;
+  document.getElementById('p-count-info').textContent=desc;
+  document.getElementById('header-sub').textContent=`48 equipos · ${N} jugador${N>1?'es':''} · reparto automático`;
+  const b=document.getElementById('btn-add-p');if(b)b.disabled=N>=8;
+}
+
+function renderGrupos(){
+  const g=document.getElementById('grupos-grid');g.innerHTML='';
+  GRUPOS.forEach(gr=>gr.teams.forEach(t=>{
+    const d=document.createElement('div');d.className='grupo-item';
+    d.innerHTML=`<span class="grupo-tag">${gr.g}</span><span class="grupo-flag">${t.f}</span><span class="grupo-name">${t.n}</span>`;
+    g.appendChild(d);
+  }));
+}
+
+function renderTop8(){
+  const g=document.getElementById('top8-list');g.innerHTML='';
+  TOP8.forEach(t=>{
+    const d=document.createElement('div');d.className='top8-chip';
+    d.innerHTML=`<span class="r">#${t.r}</span>${t.f} ${t.n}`;g.appendChild(d);
+  });
+}
+
+function showTab(tab){
+  document.getElementById('tab-setup').style.display=tab==='setup'?'block':'none';
+  document.getElementById('tab-sorteo-content').style.display=tab==='sorteo'?'block':'none';
+  document.querySelectorAll('.mode-tab').forEach((b,i)=>{b.classList.toggle('active',(i===0&&tab==='setup')||(i===1&&tab==='sorteo'));});
+  if(tab==='sorteo'&&!sorted)buildCards();
+}
+
+function goSorteo(){
+  document.querySelectorAll('.p-slot input').forEach((inp,i)=>{participants[i]=inp.value.trim()||`Jugador ${i+1}`;});
+  sorted=false;showTab('sorteo');
+}
+
+function buildCards(){
+  const grid=document.getElementById('cards-grid');grid.innerHTML='';
+  assignments=participants.map(()=>[]);revealQueue=[];revealIndex=0;
+  sorted=false;finishCalled=false;phase='normal';
+  updateRoundBanner();updateProgressBar(0,1);
+  participants.forEach((name,i)=>grid.appendChild(makeCard(i,name)));
+  document.getElementById('btn-sortear').disabled=false;
+  document.getElementById('btn-reveal').disabled=true;
+  document.getElementById('btn-all').disabled=true;
+  document.getElementById('round-info').textContent='Presiona SORTEAR para comenzar';
+  document.getElementById('sorteo-screen').style.display='block';
+  document.getElementById('final-done').style.display='none';
+}
+
+function makeCard(i,name){
+  const card=document.createElement('div');
+  card.className=`player-card card-c${i%8}`;card.id=`card-${i}`;
+  card.innerHTML=`<div class="card-header"><div class="card-icon">${ICONS[i%8]}</div><div><div class="card-name card-accent-c${i%8}">${name.toUpperCase()}</div><div class="card-sub">equipos por asignar</div></div></div><ul class="card-teams" id="teams-${i}"><li class="team-slot"><span class="slot-empty">esperando sorteo...</span></li></ul>`;
+  return card;
+}
+
+function shuffle(arr){return[...arr].sort(()=>Math.random()-.5);}
+
+function sortearEquipos(){
+  const N=participants.length;finishCalled=false;
+  // Distribute ALL 8 top teams across N players
+  const topShuffled=shuffle(TOP8.map(t=>({...t,isFinal:true})));
+  const topBase=Math.floor(8/N),topExtras=8%N;
+  // Remove top team names from random pool
+  const topNames=new Set(TOP8.map(t=>t.n));
+  let randomPool=[];
+  GRUPOS.forEach(gr=>gr.teams.forEach(t=>{if(!topNames.has(t.n))randomPool.push({...t,isFinal:false});}));
+  randomPool=shuffle(randomPool);
+  // Distribute remaining 40 random teams across N players
+  const randomCount=40,base=Math.floor(randomCount/N),extras=randomCount%N;
+  assignments=participants.map(()=>[]);let poolIdx=0,topIdx=0;
+  for(let p=0;p<N;p++){
+    const count=base+(p<extras?1:0);
+    for(let r=0;r<count;r++)assignments[p].push({...randomPool[poolIdx++],revealed:false});
+  }
+  // Add top teams to each player (topBase or topBase+1 each), as final rounds
+  for(let p=0;p<N;p++){
+    const count=topBase+(p<topExtras?1:0);
+    for(let r=0;r<count;r++)assignments[p].push({...topShuffled[topIdx++],revealed:false,isFinal:true});
+  }
+  // Separar queue: primero todos los equipos normales, luego todos los finales por ronda
+  const maxNormal=Math.max(...assignments.map(a=>a.filter(t=>!t.isFinal).length));
+  const maxFinal=Math.max(...assignments.map(a=>a.filter(t=>t.isFinal).length));
+  revealQueue=[];
+  // Rondas normales
+  for(let round=0;round<maxNormal;round++)
+    for(let p=0;p<N;p++){
+      const t=assignments[p].filter(x=>!x.isFinal)[round];
+      if(t){const ti=assignments[p].indexOf(t);revealQueue.push({pi:p,ti});}
+    }
+  // Rondas finales (siempre al final del queue)
+  for(let round=0;round<maxFinal;round++)
+    for(let p=0;p<N;p++){
+      const finals=assignments[p].filter(x=>x.isFinal);
+      if(finals[round]){const ti=assignments[p].indexOf(finals[round]);revealQueue.push({pi:p,ti});}
+    }
+  revealIndex=0;sorted=true;phase='normal';updateRoundBanner();updateProgressBar(0,revealQueue.length);
+  participants.forEach((name,i)=>{
+    const card=document.getElementById(`card-${i}`);if(!card)return;
+    card.querySelector('.card-sub').textContent=`${assignments[i].length} equipos por revelar`;
+    document.getElementById(`teams-${i}`).innerHTML='<li class="team-slot"><span class="slot-empty">esperando sorteo...</span></li>';
+  });
+  document.getElementById('btn-sortear').disabled=true;
+  document.getElementById('btn-reveal').disabled=false;
+  document.getElementById('btn-all').disabled=false;
+  document.getElementById('round-info').textContent=`0 / ${revealQueue.length} revelados`;
+}
+
+function revelarSiguiente(){
+  if(revealIndex>=revealQueue.length){finish();return;}
+  const{pi,ti}=revealQueue[revealIndex++];
+  assignments[pi][ti].revealed=true;
+  renderCardTeams(pi);updateRoundInfo();checkPhase();playRevealSound();
+  updateProgressBar(revealIndex,revealQueue.length);
+  // FIX: solo llamar finish() una vez
+  if(revealIndex>=revealQueue.length)setTimeout(finish,600);
+}
+
+function revelarTodos(){
+  revealQueue.forEach(({pi,ti})=>{assignments[pi][ti].revealed=true;});
+  revealIndex=revealQueue.length;
+  participants.forEach((_,i)=>renderCardTeams(i));
+  updateRoundInfo();updateProgressBar(revealIndex,revealQueue.length);
+  setTimeout(finish,400);
+}
+
+function renderCardTeams(pi){
+  const ul=document.getElementById(`teams-${pi}`);if(!ul)return;
+  ul.innerHTML='';
+  const revealed=assignments[pi].filter(t=>t.revealed);
+  const total=assignments[pi].length;
+  if(revealed.length===0){ul.innerHTML='<li class="team-slot"><span class="slot-empty">esperando sorteo...</span></li>';return;}
+  revealed.forEach((t,idx)=>{
+    const li=document.createElement('li');
+    li.className='team-slot'+(t.isFinal?' slot-final':'');
+    if(idx===revealed.length-1)li.classList.add('revealing');
+    li.innerHTML=`<span class="slot-n">${idx+1}</span><span class="slot-flag">${t.f}</span><span class="slot-name">${t.n}</span>${t.isFinal?'<span class="slot-badge">⭐ FINAL</span>':''}`;
+    ul.appendChild(li);
+  });
+  const card=document.getElementById(`card-${pi}`);
+  if(card){const sub=card.querySelector('.card-sub');const rem=total-revealed.length;sub.textContent=rem>0?`${rem} equipos por revelar`:'✓ Completo';}
+}
+
+function updateRoundInfo(){document.getElementById('round-info').textContent=`${revealIndex} / ${revealQueue.length} revelados`;}
+
+function updateProgressBar(current,total){
+  const pct=total>0?(current/total*100):0;
+  document.getElementById('progress-bar').style.width=pct+'%';
+}
+
+function checkPhase(){
+  if(revealIndex<revealQueue.length){
+    const{pi,ti}=revealQueue[revealIndex];
+    const team=assignments[pi]&&assignments[pi][ti];
+    if(team&&team.isFinal&&phase==='normal'){phase='final';updateRoundBanner();}
+  }
+}
+
+function updateRoundBanner(){
+  const banner=document.getElementById('round-banner');
+  if(phase==='done'){banner.className='round-banner done';banner.innerHTML='✅ SORTEO COMPLETO — ¡BUENA SUERTE A TODOS!';}
+  else if(phase==='final'){banner.className='round-banner final';banner.innerHTML='⭐ RONDA FINAL — TOP 8 FIFA (UNO POR JUGADOR)';}
+  else{banner.className='round-banner normal';const N=participants.length,rndBase=Math.floor(40/N),rndExtras=40%N,maxR=rndBase+(rndExtras>0?1:0);
+    banner.innerHTML='🎲 RONDAS 1–' + maxR + ' — EQUIPOS ALEATORIOS';}
+}
+
+// FIX: guard para evitar doble ejecución
+function finish(){
+  if(finishCalled)return;
+  finishCalled=true;
+  document.getElementById('btn-reveal').disabled=true;
+  document.getElementById('btn-all').disabled=true;
+  document.getElementById('round-info').textContent='✓ ¡Sorteo completo!';
+  phase='done';updateRoundBanner();
+  updateProgressBar(revealQueue.length,revealQueue.length);
+  launchConfetti();buildWhatsAppLink();
+  setTimeout(()=>{
+    document.getElementById('final-done').style.display='block';
+    document.getElementById('final-done').scrollIntoView({behavior:'smooth'});
+  },800);
+}
+
+// WHATSAPP: genera mensaje formateado listo para compartir
+function buildWhatsAppLink(){
+  let msg='⚽ *QUINIELA MUNDIAL 2026* ⚽\n';
+  msg+='━━━━━━━━━━━━━━━━━━\n\n';
+  participants.forEach((name,i)=>{
+    const equipos=assignments[i];if(!equipos||equipos.length===0)return;
+    msg+=`${ICONS[i%8]} *${name.toUpperCase()}*\n`;
+    equipos.filter(t=>!t.isFinal).forEach(t=>{msg+=`  ${t.f} ${t.n}\n`;});
+    const final=equipos.find(t=>t.isFinal);
+    if(final)msg+=`  ⭐ ${final.f} *${final.n}* _(FINAL)_\n`;
+    msg+='\n';
+  });
+  msg+='━━━━━━━━━━━━━━━━━━\n';
+  msg+='¡Que gane el mejor! 🏆\n';
+  msg+='_Quiniela hecha con la app de @alekamaral_';
+  document.getElementById('btn-whatsapp').href='https://wa.me/?text='+encodeURIComponent(msg);
+}
+
+// SONIDO suave al revelar
+function playRevealSound(){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.connect(gain);gain.connect(ctx.destination);
+    osc.type='sine';
+    osc.frequency.setValueAtTime(440,ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880,ctx.currentTime+0.1);
+    gain.gain.setValueAtTime(0.12,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.25);
+    osc.start(ctx.currentTime);osc.stop(ctx.currentTime+0.25);
+  }catch(e){}
+}
+
+function launchConfetti(){
+  const colors=['#f5c518','#00e5ff','#00ff88','#a855f7','#ff3d5a','#ffffff'];
+  for(let i=0;i<70;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');el.className='cf';
+      el.style.cssText=`left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'2px'};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;animation-duration:${2+Math.random()*3}s`;
+      document.body.appendChild(el);setTimeout(()=>el.remove(),5000);
+    },i*50);
+  }
+}
+
+// RESET con confirmación para no perder sorteo accidentalmente
+function confirmReset(){
+  if(!confirm('¿Seguro que quieres hacer un nuevo sorteo?\nSe perderán los resultados actuales.'))return;
+  resetAll();
+}
+
+function resetAll(){
+  sorted=false;assignments=[];revealQueue=[];revealIndex=0;phase='normal';finishCalled=false;
+  document.getElementById('final-done').style.display='none';
+  buildCards();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+init();
+</script>
+</body>
+</html>
